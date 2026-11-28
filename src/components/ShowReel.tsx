@@ -104,6 +104,70 @@ export function ShowReel() {
     };
   }, []);
 
+  // Links para seções desta página (#processo, #duvidas...): se o caminho passa pelo vídeo, pula o vídeo
+  // de uma vez e faz só o trecho final com rolagem suave. Sem isso, a rolagem atravessa o vídeo inteiro.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element).closest?.("a[href*='#']") as HTMLAnchorElement | null;
+      const w = wrap.current;
+      if (!a || !w || !a.hash || a.origin !== location.origin) return;
+      const aqui = (path: string) => path.replace(/index\.html$/, "");
+      if (aqui(a.pathname) !== aqui(location.pathname)) return;
+      const alvo = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+      if (!alvo || w.contains(alvo)) return;
+      e.preventDefault();
+      history.pushState(null, "", a.hash);
+      // espera um quadro: o menu do celular fecha e libera a rolagem antes
+      requestAnimationFrame(() => requestAnimationFrame(() => irParaSecao(alvo, true)));
+    };
+    document.addEventListener("click", onClick);
+
+    // vindo de outra página (/#processo): o vídeo só fica alto depois que o JS carrega e empurra a seção
+    // para baixo; refaz o salto, direto e sem animação, quando o layout final já está pronto
+    const doEndereco = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    let raf = 0;
+    if (doEndereco && !wrap.current?.contains(doEndereco)) {
+      let quadros = 0;
+      const esperar = () => {
+        const pronto = wrap.current?.classList.contains("is-pinned") || !window.matchMedia(PIN_MQ).matches;
+        if (pronto || ++quadros > 60) raf = requestAnimationFrame(() => irParaSecao(doEndereco, false));
+        else raf = requestAnimationFrame(esperar);
+      };
+      raf = requestAnimationFrame(esperar);
+    }
+    return () => { document.removeEventListener("click", onClick); cancelAnimationFrame(raf); };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /** Rola até a seção sem atravessar o vídeo: se o caminho cruza o bloco dele, salta o vídeo e anima só o resto. */
+  function irParaSecao(alvo: HTMLElement, suave: boolean) {
+    const w = wrap.current;
+    if (!w) return;
+    const vh = window.innerHeight;
+    // mesmo espaço que o navegador deixa para o header fixo (scroll-padding do html + scroll-margin da seção)
+    const margem = (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) + (parseFloat(getComputedStyle(alvo).scrollMarginTop) || 0);
+    const ini = w.getBoundingClientRect().top + window.scrollY, fim = ini + w.offsetHeight;
+    const topoAlvo = alvo.getBoundingClientRect().top + window.scrollY;
+    let destino = Math.max(0, Math.round(topoAlvo - margem));
+    // seção colada no fim do vídeo (Como trabalhamos): com o espaço do header, ela pararia mostrando a borda
+    // do vídeo; para logo depois dele (o respiro interno da seção já deixa o título visível)
+    if (topoAlvo >= fim - 2 && destino < fim) destino = Math.ceil(fim);
+    const y = window.scrollY;
+    if (!suave || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.scrollTo({ top: destino, behavior: "instant" });
+      return;
+    }
+    // descendo e o destino fica depois do começo do vídeo (inclui a seção colada no fim dele, com folga de
+    // frações de pixel): salta para depois do vídeo, ou direto para o destino se ele estiver perto do fim
+    if (destino > y && y < fim - 2 && destino > ini) {
+      window.scrollTo({ top: destino >= fim - 2 ? Math.min(destino, Math.max(destino - vh * 0.5, fim)) : destino, behavior: "instant" });
+    } else if (destino < y && y + vh > ini + 2 && destino < fim) {
+      // subindo e o destino fica antes do fim do vídeo: salta para antes dele (ou direto, se o destino está nele)
+      window.scrollTo({ top: destino + vh <= ini + 2 ? Math.max(destino, Math.min(destino + vh * 0.5, ini - vh)) : destino, behavior: "instant" });
+    }
+    window.scrollTo({ top: destino, behavior: "smooth" });
+  }
+
   // sem prender (tela baixa): o vídeo roda sozinho enquanto está na tela
   useEffect(() => {
     if (preso || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
