@@ -106,8 +106,8 @@ ${r.noindex ? "" : `<link rel="canonical" href="${url}">`}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="${manifest["/fonts/inter-400.woff2"]}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${manifest["/fonts/inter-600.woff2"]}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${manifest["/fonts/poppins-400.woff2"]}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${manifest["/fonts/poppins-600.woff2"]}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${manifest["/fonts/michroma-400.woff2"]}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${cssFile}">
 <script>${boot}</script>

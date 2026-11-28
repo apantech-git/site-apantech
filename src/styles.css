@@ -1,8 +1,8 @@
-/* apantech: visual no padrão do animate-ui (tokens neutros do shadcn/ui, Inter, cantos 0.625rem)
+/* apantech: visual no padrão do animate-ui (tokens neutros do shadcn/ui, Poppins, cantos 0.625rem)
    Movimento com os tokens do Animate UI escritos em CSS: springs como linear(), ease-out para entrar e sair. */
 
-@font-face { font-family: "Inter"; src: url("/fonts/inter-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Inter"; src: url("/fonts/inter-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("/fonts/poppins-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("/fonts/poppins-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
 /* só a marca: Michroma (Google Fonts, licença OFL), engrossada com um contorno da própria cor */
 @font-face { font-family: "Michroma"; src: url("/fonts/michroma-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 
@@ -35,8 +35,8 @@
   --shadow-md: 0 1px 2px oklch(0 0 0 / 0.04), 0 8px 24px -6px oklch(0 0 0 / 0.12);
   --shadow-lg: 0 1px 2px oklch(0 0 0 / 0.04), 0 24px 48px -12px oklch(0 0 0 / 0.2);
 
-  --font-brand: "Michroma", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-brand: "Michroma", "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --max: 1200px;
   --pad: clamp(16px, 4vw, 32px);
   --header-h: 64px;
@@ -85,7 +85,6 @@ body {
   font-family: var(--font); font-size: 1rem; line-height: 1.6; letter-spacing: -0.006em;
   color: var(--foreground); background: var(--background);
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: "cv11", "ss01";
 }
 #root { min-height: 100dvh; display: flex; flex-direction: column; }
 main { flex: 1; }

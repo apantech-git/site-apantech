@@ -160,7 +160,7 @@ function respostaAutomatica(string $nome, string $tipo, callable $cab): array {
     }
 
     $html = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recebemos seu pedido</title></head>'
-        . '<body style="margin:0;padding:0;background:#f4f4f5;font-family:Inter,Segoe UI,Arial,sans-serif;color:#18181b">'
+        . '<body style="margin:0;padding:0;background:#f4f4f5;font-family:Poppins,Segoe UI,Arial,sans-serif;color:#18181b">'
         . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f5"><tr><td align="center" style="padding:32px 16px">'
         . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #e4e4e7;border-radius:14px">'
         . '<tr><td style="padding:28px 32px 0"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#27A4F2;vertical-align:middle"></span>'
