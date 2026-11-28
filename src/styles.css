@@ -8,6 +8,10 @@
 
 :root {
   --background: oklch(1 0 0);
+  /* fundo da página: degradê sutil em vez do branco chapado (brilho azul fraco nos cantos + leve cinza-azulado embaixo) */
+  --page-bg: radial-gradient(120% 70% at 0% 0%, color-mix(in oklch, var(--brand) 3%, transparent), transparent 60%),
+    radial-gradient(90% 60% at 100% 100%, color-mix(in oklch, var(--brand) 2.5%, transparent), transparent 60%),
+    linear-gradient(180deg, oklch(0.995 0.001 250), oklch(0.968 0.004 250));
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --muted: oklch(0.97 0 0);
@@ -53,6 +57,9 @@
 }
 .dark {
   --background: oklch(0.145 0 0);
+  --page-bg: radial-gradient(120% 70% at 0% 0%, color-mix(in oklch, var(--brand) 6%, transparent), transparent 60%),
+    radial-gradient(90% 60% at 100% 100%, color-mix(in oklch, var(--brand) 4%, transparent), transparent 60%),
+    linear-gradient(180deg, oklch(0.172 0.006 255), oklch(0.13 0.003 255));
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
   --muted: oklch(0.269 0 0);
@@ -86,6 +93,8 @@ body {
   color: var(--foreground); background: var(--background);
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 }
+/* o degradê fica preso na tela (não "anda" com a rolagem) e passa por baixo de todas as seções */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--page-bg); pointer-events: none; }
 #root { min-height: 100dvh; display: flex; flex-direction: column; }
 main { flex: 1; }
 img, svg, picture { display: block; max-width: 100%; }
@@ -103,7 +112,7 @@ p, li { text-wrap: pretty; }
 .muted { color: var(--muted-foreground); }
 .skip { position: absolute; left: 12px; top: -60px; z-index: 400; background: var(--primary); color: var(--primary-foreground); padding: 8px 12px; border-radius: var(--radius); text-decoration: none; font-size: 14px; }
 .skip:focus { top: 12px; }
-.dots { background-color: var(--background); background-image: radial-gradient(var(--dots) 1px, transparent 1px); background-size: 20px 20px; }
+.dots { background-color: transparent; background-image: radial-gradient(var(--dots) 1px, transparent 1px); background-size: 20px 20px; }
 
 /* ---------- botão (press: spring 0.97, hover só com ponteiro fino) ---------- */
 .btn {
@@ -129,7 +138,7 @@ p, li { text-wrap: pretty; }
 /* ---------- intro: a marca é digitada no centro e desliza até o header ---------- */
 .intro { display: none; }
 .has-intro .intro {
-  display: grid; place-items: center; position: fixed; inset: 0; z-index: 300; background: var(--background);
+  display: grid; place-items: center; position: fixed; inset: 0; z-index: 300; background: var(--background); background-image: var(--page-bg);
   animation: intro-safety 0s linear 4s forwards; /* rede de segurança se o JS não rodar */
 }
 .has-intro .header .logo { visibility: hidden; }
@@ -1417,7 +1426,7 @@ address { font-style: normal; }
 
 /* cartela de título de cada capítulo */
 .reel__title { position: absolute; inset: 0; z-index: 5; display: grid; place-content: center; justify-items: center; gap: 0.5em; padding: 1em; text-align: center; font-size: 2.3cqi; color: var(--foreground);
-  background: radial-gradient(45% 50% at 50% 45%, color-mix(in oklch, var(--brand) 14%, transparent), transparent 75%), radial-gradient(var(--dots) 1px, transparent 1px) 0 0 / 20px 20px, var(--background); opacity: 0; transition: opacity 420ms var(--ease-out); pointer-events: none; }
+  background: radial-gradient(45% 50% at 50% 45%, color-mix(in oklch, var(--brand) 14%, transparent), transparent 75%), radial-gradient(var(--dots) 1px, transparent 1px) 0 0 / 20px 20px, var(--page-bg); opacity: 0; transition: opacity 420ms var(--ease-out); pointer-events: none; }
 .reel__title.on { opacity: 1; }
 .reel__title > * { translate: 0 0.8em; opacity: 0; transition: translate 650ms var(--spring-selection), opacity 400ms var(--ease-out); }
 .reel__title.on > * { translate: 0 0; opacity: 1; }
@@ -1474,7 +1483,7 @@ address { font-style: normal; }
 .reel.is-pinned .reel__in { position: static; height: 100%; padding: 0; }
 .reel.is-pinned .reel__player { position: absolute; inset: 0; }
 .reel.is-pinned .reel__screen {
-  position: absolute; inset: 0; width: auto; height: auto; aspect-ratio: auto; scale: none; border: 0; border-radius: 0; background-color: var(--background);
+  position: absolute; inset: 0; width: auto; height: auto; aspect-ratio: auto; scale: none; border: 0; border-radius: 0; background: radial-gradient(var(--dots) 1px, transparent 1px) 0 0 / 20px 20px, var(--page-bg);
   clip-path: inset(calc((1 - var(--e)) * 9%) calc((1 - var(--e)) * 12%) round calc((1 - var(--e)) * 32px));
   box-shadow: none;
 }
@@ -1503,7 +1512,7 @@ address { font-style: normal; }
 
 /* capa do vídeo: fundo do tema (claro/escuro), azul só no play e nos detalhes */
 .reel__poster { position: absolute; inset: 0; z-index: 6; display: grid; place-content: center; justify-items: center; gap: clamp(10px, 2vh, 18px); padding: 24px; text-align: center;
-  background: radial-gradient(40% 45% at 50% 48%, color-mix(in oklch, var(--brand) 12%, transparent), transparent 75%), radial-gradient(var(--dots) 1px, transparent 1px) 0 0 / 20px 20px, var(--background);
+  background: radial-gradient(40% 45% at 50% 48%, color-mix(in oklch, var(--brand) 12%, transparent), transparent 75%), radial-gradient(var(--dots) 1px, transparent 1px) 0 0 / 20px 20px, var(--page-bg);
   opacity: 0; pointer-events: none; transition: opacity 450ms var(--ease-out); }
 .reel__poster.on { opacity: 1; }
 .reel__poster > * { transition: translate 600ms var(--ease-out), opacity 400ms var(--ease-out); }
