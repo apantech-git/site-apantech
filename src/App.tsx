@@ -9,9 +9,10 @@ import { Home } from "./pages/Home";
 import { QuemSomos } from "./pages/QuemSomos";
 import { Contato, NotFound, Obrigado, Privacidade, Termos } from "./pages/Others";
 import { Servicos } from "./pages/Servicos";
+import { Produtos } from "./pages/Produtos";
 
 const PAGES: Record<RouteId, () => React.JSX.Element> = {
-  home: Home, servicos: Servicos, "quem-somos": QuemSomos, contato: Contato, obrigado: Obrigado, privacidade: Privacidade, termos: Termos, "404": NotFound,
+  home: Home, servicos: Servicos, produtos: Produtos, "quem-somos": QuemSomos, contato: Contato, obrigado: Obrigado, privacidade: Privacidade, termos: Termos, "404": NotFound,
 };
 
 export function App({ route }: { route: RouteId }) {

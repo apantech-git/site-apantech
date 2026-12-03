@@ -57,7 +57,7 @@ const WWW = (() => { const host = new URL(SITE).host; return host.startsWith("ww
 const rel = (s) =>
   s.replace(/(["'`])\/#/g, "$1index.html#")
    .replace(/(["'`])\/(["'`])/g, "$1index.html$2")
-   .replace(/(["'`])\/(img|fonts|assets|contato|servicos|quem-somos|privacidade|termos|obrigado|404|favicon|apple-touch|icon-|site\.webmanifest)/g, "$1$2")
+   .replace(/(["'`])\/(img|fonts|assets|contato|servicos|produtos|quem-somos|privacidade|termos|obrigado|404|favicon|apple-touch|icon-|site\.webmanifest)/g, "$1$2")
    .replace(/((?:srcset|srcSet)="[^"]*")/g, (m) => m.replace(/, \//g, ", "));
 if (RELATIVE) js = rel(js);
 const jsFile = `/assets/app.${hash(js)}.js`;

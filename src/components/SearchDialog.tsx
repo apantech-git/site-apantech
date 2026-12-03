@@ -10,6 +10,7 @@ const INDEX: (Item & { n: string })[] = ([
   { g: "Serviços", i: "database", t: "Sistemas web sob medida", d: "Pedidos, estoque, agenda, atendimento", u: "/servicos.html#sistemas", k: "sistema erp crm estoque agenda pedidos gestao painel administrativo saas" },
   { g: "Serviços", i: "chart-column", t: "Dashboards e relatórios", d: "Indicadores de vendas, finanças e operação", u: "/servicos.html#dashboards", k: "dashboard bi relatorio indicador kpi grafico power bi planilha dados" },
   { g: "Serviços", i: "smartphone", t: "Aplicativos Android e iOS", d: "Publicação na Google Play e na App Store", u: "/servicos.html#apps", k: "app aplicativo android ios iphone celular mobile play store app store flutter react native" },
+  { g: "Páginas", i: "sparkles", t: "Nossos produtos", d: "Produtos criados e mantidos pela apantech", u: "/produtos.html", k: "produtos produto plataforma sistema proprio saas solucao ferramenta apantech" },
   { g: "Empresa", i: "house", t: "Quem somos", d: "A história da apantech e quem desenvolve", u: "/quem-somos.html", k: "quem somos sobre empresa historia apant nome homenagem fundador vinicius equipe desenvolvedor stacks tecnologias marca logo" },
   { g: "Empresa", i: "chevron-right", t: "Como trabalhamos", d: "Da primeira conversa à entrega", u: "/#processo", k: "processo etapas prototipo proposta prazo entrega metodologia" },
   { g: "Empresa", i: "sparkles", t: "Onde usamos IA", d: "IA para código e testes, com revisão humana", u: "/#ia", k: "ia inteligencia artificial chatgpt automacao codigo testes revisao" },
