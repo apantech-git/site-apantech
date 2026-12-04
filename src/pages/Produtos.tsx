@@ -4,27 +4,37 @@ import type { IconName } from "../components/icon-data";
 import { CtaCard } from "../components/CtaCard";
 import { whatsUrl } from "../config";
 import { REDES, type Rede } from "../components/social-icons";
+import { asset } from "../lib/utils";
 
 /**
  * Nossos produtos: produtos digitais criados e mantidos pela apantech.
  * Para adicionar ou editar um produto, mexa só na lista PRODUTOS; o primeiro aparece em destaque.
  * Sem "link", o botão vira "Em breve". "redes" é opcional: cada rede vira um botão com o ícone dela.
+ * Opcionais: "imagem" (print real da tela, em public/img), "logo" (no lugar do ícone), "cta" (texto do botão)
+ * e "nota" (uma linha curta abaixo do botão, como plano grátis ou teste). "cor": a cor da marca do produto, usada
+ * na luz da borda, no brilho e no destaque do card (sem ela, o azul da apantech).
  */
 type Status = "no-ar" | "beta" | "em-breve";
 type Produto = {
   id: string; nome: string; categoria: string; icon: IconName; status: Status;
   resumo: string; recursos: string[]; link?: string;
+  imagem?: string; logo?: string; cta?: string; nota?: string; cor?: string;
+  logoIcone?: boolean; // true quando o logo já é um ícone completo (com fundo próprio): ocupa o quadrado inteiro
   redes?: Partial<Record<Rede, string>>; // ex.: { instagram: "https://instagram.com/produto" }
 };
 
 const STATUS: Record<Status, string> = { "no-ar": "No ar", beta: "Em beta", "em-breve": "Em desenvolvimento" };
 
-// TEXTOS DE EXEMPLO: trocar pelas informações reais de cada produto
 const PRODUTOS: Produto[] = [
-  { id: "produto-1", nome: "Nome do produto", categoria: "Categoria do produto", icon: "sparkles", status: "no-ar", link: "#",
-    resumo: "Uma ou duas frases explicando o que o produto resolve e para quem ele é. Aqui vale ser direto: o problema, o resultado e o público.",
-    recursos: ["Recurso principal", "Outro recurso importante", "Mais um recurso", "Diferencial do produto"],
-    redes: { instagram: "#", linkedin: "#", youtube: "#" } },
+  // Voku: textos resumidos de https://www.voku.com.br/ (dez/2026); print e logo tirados do próprio site
+  { id: "voku", nome: "Voku", categoria: "Gestão para escritórios de arquitetura", icon: "sparkles", status: "no-ar",
+    link: "https://www.voku.com.br/", cta: "Conhecer o Voku",
+    imagem: "/img/voku-painel.jpg", logo: "/img/voku-logo.svg", logoIcone: true, cor: "#6C49FF", // roxo do logo do Voku
+    resumo: "Gestão inteligente para escritórios de arquitetura e design de interiores. Propostas, projetos, renders, tours 360°, obra e financeiro no mesmo lugar, com um portal onde o cliente acompanha tudo e aprova cada etapa, sem criar conta.",
+    recursos: ["Proposta com aceite online", "Portal do cliente", "Renders com revisão por versão", "Tours 360°", "Diário de obra", "Financeiro por projeto"],
+    nota: "Plano Starter grátis para sempre · planos pagos com 6 dias de teste",
+    redes: { instagram: "https://www.instagram.com/usevoku/", linkedin: "https://www.linkedin.com/company/usevoku/posts/" } },
+  // TEXTOS DE EXEMPLO: trocar pelas informações reais de cada produto
   { id: "produto-2", nome: "Nome do produto", categoria: "Categoria", icon: "database", status: "no-ar", link: "#",
     resumo: "Frase curta sobre o que o produto faz e para quem é.",
     recursos: ["Recurso principal", "Outro recurso", "Mais um recurso"],
@@ -45,21 +55,25 @@ function Preview({ p }: { p: Produto }) {
     <div className="prod__preview dots" aria-hidden="true">
       <div className="prod__screen">
         <div className="prod__bar"><i /><i /><i /></div>
-        <div className="prod__ui">
-          <span className="prod__ui-side"><i /><i /><i /><i /></span>
-          <span className="prod__ui-main">
-            <b /><span className="prod__ui-kpis"><i /><i /><i /></span><span className="prod__ui-chart" />
-          </span>
-        </div>
+        {p.imagem
+          ? <img className="prod__shot" src={asset(p.imagem)} alt="" width={1200} height={750} loading="lazy" decoding="async" />
+          : (
+            <div className="prod__ui">
+              <span className="prod__ui-side"><i /><i /><i /><i /></span>
+              <span className="prod__ui-main">
+                <b /><span className="prod__ui-kpis"><i /><i /><i /></span><span className="prod__ui-chart" />
+              </span>
+            </div>
+          )}
       </div>
-      <span className="prod__logo"><Icon name={p.icon} /></span>
+      <span className={`prod__logo${p.logo ? (p.logoIcone ? " prod__logo--icone" : " prod__logo--img") : ""}`}>{p.logo ? <img src={asset(p.logo)} alt="" width={28} height={28} /> : <Icon name={p.icon} />}</span>
     </div>
   );
 }
 
 function Card({ p, destaque }: { p: Produto; destaque?: boolean }) {
   return (
-    <article className={`prod${destaque ? " prod--destaque" : ""}`} id={p.id} aria-labelledby={`${p.id}-t`}>
+    <article className={`prod${destaque ? " prod--destaque" : ""}`} id={p.id} aria-labelledby={`${p.id}-t`} style={p.cor ? ({ ["--prod" as string]: p.cor }) as CSSProperties : undefined}>
       <Preview p={p} />
       <div className="prod__body">
         <div className="prod__meta">
@@ -73,7 +87,7 @@ function Card({ p, destaque }: { p: Produto; destaque?: boolean }) {
         </ul>
         <div className="prod__actions">
           {p.link
-            ? <a className={`btn${destaque ? "" : " btn--outline"}`} href={p.link}>Conhecer o produto<Icon name="chevron-right" /></a>
+            ? <a className={`btn${destaque ? "" : " btn--outline"}`} href={p.link} {...(/^https?:/.test(p.link) ? { target: "_blank", rel: "noopener" } : {})}>{p.cta ?? "Conhecer o produto"}<Icon name="chevron-right" /></a>
             : <span className="btn btn--outline is-disabled" aria-disabled="true"><Icon name="clock" />Em breve</span>}
           {p.redes && (
             <ul className="prod__redes" aria-label={`Redes sociais de ${p.nome}`}>
@@ -87,6 +101,7 @@ function Card({ p, destaque }: { p: Produto; destaque?: boolean }) {
             </ul>
           )}
         </div>
+        {p.nota && <p className="prod__nota"><Icon name="sparkles" />{p.nota}</p>}
       </div>
     </article>
   );

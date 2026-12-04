@@ -1546,11 +1546,13 @@ address { font-style: normal; }
 .prods { display: grid; gap: clamp(16px, 2vw, 24px); padding-bottom: clamp(24px, 4vw, 40px); }
 .prods__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: clamp(16px, 2vw, 24px); }
 
-.prod { position: relative; display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: calc(var(--radius) + 8px); background: var(--card); overflow: hidden; isolation: isolate;
+/* --prod: cor da marca do produto (vem do card); sem ela, o azul da apantech */
+.prod { --prod-cor: var(--prod, var(--brand)); --prod-soft: color-mix(in oklch, var(--prod-cor) 14%, transparent); --prod-line: color-mix(in oklch, var(--prod-cor) 40%, transparent);
+  position: relative; display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: calc(var(--radius) + 8px); background: var(--card); overflow: hidden; isolation: isolate;
   transition: border-color 250ms var(--ease-out), translate 350ms var(--ease-out), box-shadow 350ms var(--ease-out); }
-.prod::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, var(--brand), transparent 70%); transform-origin: left; scale: 0 1; transition: scale 600ms var(--ease-out); }
+.prod::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, var(--prod-cor), transparent 70%); transform-origin: left; scale: 0 1; transition: scale 600ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) {
-  .prod:hover { border-color: var(--brand-line); translate: 0 -4px; box-shadow: var(--shadow-lg); }
+  .prod:hover { border-color: var(--prod-line); translate: 0 -4px; box-shadow: var(--shadow-lg), 0 18px 50px -24px color-mix(in oklch, var(--prod-cor) 55%, transparent); }
   .prod:hover::after { scale: 1 1; }
   .prod:hover .prod__screen { scale: 1.03; translate: 0 -4px; }
   .prod:hover .prod__logo { rotate: -6deg; scale: 1.06; }
@@ -1558,7 +1560,7 @@ address { font-style: normal; }
 
 /* ilustração da tela */
 .prod__preview { position: relative; display: grid; place-items: end center; aspect-ratio: 16 / 9; padding: 7% 9% 0; border-bottom: 1px solid var(--border); overflow: hidden; }
-.prod__preview::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 70% at 50% 100%, color-mix(in oklch, var(--brand) 16%, transparent), transparent 75%); }
+.prod__preview::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 70% at 50% 100%, color-mix(in oklch, var(--prod-cor) 18%, transparent), transparent 75%); }
 .prod__screen { width: 100%; height: 100%; border: 1px solid var(--border); border-bottom: 0; border-radius: 12px 12px 0 0; background: var(--background); box-shadow: var(--shadow-md); overflow: hidden; transition: scale 600ms var(--ease-out), translate 600ms var(--ease-out); transform-origin: 50% 100%; }
 .prod__bar { display: flex; gap: 5px; padding: 8px 10px; border-bottom: 1px solid var(--border); background: var(--muted); }
 .prod__bar i { width: 7px; height: 7px; border-radius: 50%; background: var(--border); }
@@ -1622,3 +1624,13 @@ address { font-style: normal; }
 .prod__rede svg { width: 17px; height: 17px; fill: currentColor; }
 .prod__rede:active { scale: 0.94; }
 @media (hover: hover) and (pointer: fine) { .prod__rede:hover { color: var(--brand-ink); border-color: var(--brand-line); background: var(--brand-soft); translate: 0 -2px; } }
+/* produto com print real e logo próprio */
+.prod__shot { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.prod__logo--img { background: #fff; box-shadow: 0 0 0 5px var(--prod-soft), 0 12px 24px -10px color-mix(in oklch, var(--prod-cor) 60%, transparent); }
+.prod__logo--img img { width: 58%; height: 58%; }
+.prod__logo--icone { overflow: hidden; background: none; box-shadow: 0 0 0 5px var(--prod-soft), 0 12px 24px -10px color-mix(in oklch, var(--prod-cor) 60%, transparent); }
+.prod__logo--icone img { width: 100%; height: 100%; }
+.prod__body > .prod__nota, .prod--destaque .prod__body > .prod__nota { display: flex; align-items: center; gap: 7px; margin-top: 14px; font-size: 13px; color: var(--muted-foreground); }
+.prod__nota .icon { width: 14px; height: 14px; color: var(--brand-ink); }
+.prod--destaque .prod__screen { display: flex; flex-direction: column; }
+.prod--destaque .prod__shot { flex: 1; min-height: 0; }
