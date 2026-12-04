@@ -28,7 +28,7 @@ const STATUS: Record<Status, string> = { "no-ar": "No ar", beta: "Em beta", "em-
 const PRODUTOS: Produto[] = [
   // Voku: textos resumidos de https://www.voku.com.br/ (dez/2026); print e logo tirados do próprio site
   { id: "voku", nome: "Voku", categoria: "Gestão para escritórios de arquitetura", icon: "sparkles", status: "no-ar",
-    link: "https://www.voku.com.br/", cta: "Conhecer o Voku",
+    link: "https://www.voku.com.br/", cta: "Conhecer a Voku",
     imagem: "/img/voku-painel.jpg", logo: "/img/voku-logo.svg", logoIcone: true, cor: "#6C49FF", // roxo do logo do Voku
     resumo: "Gestão inteligente para escritórios de arquitetura e design de interiores. Propostas, projetos, renders, tours 360°, obra e financeiro no mesmo lugar, com um portal onde o cliente acompanha tudo e aprova cada etapa, sem criar conta.",
     recursos: ["Proposta com aceite online", "Portal do cliente", "Renders com revisão por versão", "Tours 360°", "Diário de obra", "Financeiro por projeto"],
