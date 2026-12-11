@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { Simbolo } from "./Header";
 
 const WORD = "apantech";
 
@@ -36,7 +37,7 @@ export function Intro() {
     fonts.then(() => {
       if (cancelled) return;
       requestAnimationFrame(() => el.classList.add("is-typing"));
-      const typing = WORD.length * 55 + 560;
+      const typing = WORD.length * 55 + 720; // + atraso do símbolo
       timer = setTimeout(() => {
         const from = word.getBoundingClientRect();
         const to = target.getBoundingClientRect();
@@ -58,10 +59,10 @@ export function Intro() {
   return (
     <div className="intro" ref={ref} aria-hidden="true">
       <span className="intro__word wm">
+        <Simbolo className="wm__sym intro__sym" />
         {WORD.split("").map((c, i) => (
           <span key={i} className={i >= 4 ? "intro__letter wm__tech" : "intro__letter"} style={{ ["--i" as string]: i }}>{c}</span>
         ))}
-        <span className="intro__cursor" />
       </span>
     </div>
   );

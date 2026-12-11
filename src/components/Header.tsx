@@ -3,10 +3,20 @@ import { NAV, type RouteId } from "../routes";
 import { Icon } from "./Icon";
 import { emit } from "../lib/utils";
 
+/** Símbolo da marca: o "A" inclinado com o ponto. Pinta com currentColor (azul via CSS). */
+export function Simbolo({ className = "wm__sym" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="50 40 310 265" aria-hidden="true" focusable="false">
+      <circle cx="110" cy="245" r="55" fill="currentColor" />
+      <path d="M115 45L195 45C235 45 255 65 275 105L355 300L275 300C235 300 215 280 195 240Z" fill="currentColor" />
+    </svg>
+  );
+}
+
 export function Logo() {
   return (
     <a className="logo wm" href="/" aria-label="apantech, página inicial">
-      apan<span className="wm__tech">tech</span><span className="logo__cursor" aria-hidden="true" />
+      <Simbolo /><span>apan<span className="wm__tech">tech</span></span>
     </a>
   );
 }
