@@ -8,11 +8,8 @@ export const empresa = {
   telExibir: "(11) 9 8171-4641",
   telLink: "+5511981714641",
   whatsapp: "5511981714641", // só números: 55 + DDD + número
-  rua: "Rua Marquês de Pombal, 22",
-  bairro: "Vila Nogueira",
-  cidade: "Campinas",
+  cidade: "Campinas", // o site mostra só a cidade e o estado, sem rua nem CEP
   uf: "SP",
-  cep: "13088-030",
   horario: "Segunda a sexta, das 9h às 18h",
   atualizado: "23 de novembro de 2026",
 };
@@ -30,4 +27,4 @@ export const whatsUrl =
   encodeURIComponent("Olá, vim pelo site da apantech e quero falar sobre um projeto.");
 // Nome do titular: razão social quando preenchida, senão o nome fantasia.
 export const titular = empresa.razao.startsWith("[") ? empresa.nome : empresa.razao;
-export const enderecoLinha = `${empresa.rua}, ${empresa.bairro}, ${empresa.cidade} - ${empresa.uf}, CEP ${empresa.cep}`;
+export const enderecoLinha = `${empresa.cidade} - ${empresa.uf}`;

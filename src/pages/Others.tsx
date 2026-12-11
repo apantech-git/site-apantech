@@ -4,7 +4,6 @@ import { empresa, enderecoLinha, titular, whatsUrl } from "../config";
 import { emit } from "../lib/utils";
 
 export function Contato() {
-  const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(enderecoLinha)}`;
   return (
     <>
       <section className="container page-head">
@@ -19,7 +18,7 @@ export function Contato() {
           <a className="info-row is-link is-featured" href={whatsUrl} target="_blank" rel="noopener"><span className="feature__icon"><Icon name="message-circle" /></span><span><strong>WhatsApp</strong><small>{empresa.telExibir} · resposta mais rápida</small></span><Icon name="chevron-right" className="info-row__go" /></a>
           <a className="info-row is-link" href={`mailto:${empresa.email}`}><span className="feature__icon"><Icon name="mail" /></span><span><strong>{empresa.email}</strong><small>Para enviar arquivos e briefings</small></span><Icon name="chevron-right" className="info-row__go" /></a>
           <a className="info-row is-link" href={`tel:${empresa.telLink}`}><span className="feature__icon"><Icon name="phone" /></span><span><strong>{empresa.telExibir}</strong><small>Ligações</small></span><Icon name="chevron-right" className="info-row__go" /></a>
-          <div className="info-row"><span className="feature__icon is-ping"><Icon name="map-pin" /></span><div><address>{empresa.rua}<br />{empresa.bairro}, {empresa.cidade} - {empresa.uf}<br />CEP {empresa.cep}</address><small><a href={mapa} target="_blank" rel="noopener">Abrir no mapa</a></small></div></div>
+          <div className="info-row"><span className="feature__icon is-ping"><Icon name="map-pin" /></span><div><address>{enderecoLinha}</address></div></div>
           <div className="info-row"><span className="feature__icon"><Icon name="clock" /></span><div>{empresa.horario}<small>Atendimento presencial com hora marcada</small></div></div>
         </aside>
       </div>

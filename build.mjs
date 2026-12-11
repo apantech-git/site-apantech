@@ -69,7 +69,7 @@ const ld = JSON.stringify({
   "@context": "https://schema.org", "@type": "ProfessionalService", name: "apantech", ...(empresa.razao.startsWith("[") ? {} : { legalName: empresa.razao }), taxID: empresa.cnpj,
   description: "Desenvolvimento de sites, sistemas web, dashboards e aplicativos Android e iOS sob demanda.",
   url: SITE + "/", logo: SITE + "/icon-512.png", image: SITE + "/og-image.jpg?v=2", email: empresa.email, telephone: empresa.telLink,
-  address: { "@type": "PostalAddress", streetAddress: empresa.rua, addressLocality: empresa.cidade, addressRegion: empresa.uf, postalCode: empresa.cep, addressCountry: "BR" },
+  address: { "@type": "PostalAddress", addressLocality: empresa.cidade, addressRegion: empresa.uf, addressCountry: "BR" },
   areaServed: "BR",
 });
 // roda antes da pintura: tema salvo (ou do sistema) e intro na 1ª página da sessão e a cada recarga (F5) da página inicial

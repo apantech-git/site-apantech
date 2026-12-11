@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Icon } from "./Icon";
 import { Logo } from "./Header";
 import { NAV } from "../routes";
-import { empresa, GA_ID, titular, whatsUrl } from "../config";
+import { empresa, enderecoLinha, GA_ID, titular, whatsUrl } from "../config";
 import { emit, useEvent } from "../lib/utils";
 
 export function Footer() {
@@ -14,7 +14,7 @@ export function Footer() {
           <div className="footer__about">
             <Logo />
             <p>Sites, sistemas, dashboards e apps para Android e iOS, feitos sob demanda.</p>
-            <address>{empresa.rua}<br />{empresa.bairro}, {empresa.cidade} - {empresa.uf}<br />CEP {empresa.cep}</address>
+            <address>{enderecoLinha}</address>
           </div>
           <div>
             <h2>Navegação</h2>
