@@ -34,11 +34,14 @@ const PRODUTOS: Produto[] = [
     recursos: ["Proposta com aceite online", "Portal do cliente", "Renders com revisão por versão", "Tours 360°", "Diário de obra", "Financeiro por projeto"],
     nota: "Plano Starter grátis para sempre · planos pagos com 6 dias de teste",
     redes: { instagram: "https://www.instagram.com/usevoku/", linkedin: "https://www.linkedin.com/company/usevoku/posts/" } },
+  // Opta Commerce: textos de https://optacommerce.com.br/ (dez/2026); logo e print do painel tirados do site da Opta
+  { id: "opta", nome: "Opta Commerce", categoria: "E-commerce", icon: "globe", status: "no-ar",
+    link: "https://optacommerce.com.br/", cta: "Conhecer a Opta",
+    imagem: "/img/opta-painel.webp", logo: "/img/opta-logo.svg", logoIcone: true, cor: "#0043d0", // azul oficial da Opta
+    resumo: "Plataforma de e-commerce para pequenos e médios lojistas: loja virtual com a sua marca, painel de gestão, Pix e cartão pelo Asaas e frete pelo Melhor Envio, tudo no mesmo lugar.",
+    recursos: ["Loja com a sua marca", "Pedidos, estoque e clientes", "Pix e cartão pelo Asaas", "Frete pelo Melhor Envio", "Cupons e parceiros", "Assinatura mensal"],
+    nota: "Sem mensalidade: 2% por venda paga, mais a tarifa do Asaas" },
   // TEXTOS DE EXEMPLO: trocar pelas informações reais de cada produto
-  { id: "produto-2", nome: "Nome do produto", categoria: "Categoria", icon: "database", status: "no-ar", link: "#",
-    resumo: "Frase curta sobre o que o produto faz e para quem é.",
-    recursos: ["Recurso principal", "Outro recurso", "Mais um recurso"],
-    redes: { instagram: "#", whatsapp: "#" } },
   { id: "produto-3", nome: "Nome do produto", categoria: "Categoria", icon: "chart-column", status: "beta", link: "#",
     resumo: "Frase curta sobre o que o produto faz e para quem é.",
     recursos: ["Recurso principal", "Outro recurso", "Mais um recurso"] },
