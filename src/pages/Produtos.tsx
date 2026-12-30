@@ -20,6 +20,7 @@ type Produto = {
   resumo: string; recursos: string[]; link?: string;
   imagem?: string; logo?: string; cta?: string; nota?: string; cor?: string;
   logoIcone?: boolean; // true quando o logo já é um ícone completo (com fundo próprio): ocupa o quadrado inteiro
+  exemplo?: boolean;   // card de modelo: fica no código, mas não aparece no site
   redes?: Partial<Record<Rede, string>>; // ex.: { instagram: "https://instagram.com/produto" }
 };
 
@@ -41,11 +42,11 @@ const PRODUTOS: Produto[] = [
     resumo: "Plataforma de e-commerce para pequenos e médios lojistas: loja virtual com a sua marca, painel de gestão, Pix e cartão pelo Asaas e frete pelo Melhor Envio, tudo no mesmo lugar.",
     recursos: ["Loja com a sua marca", "Pedidos, estoque e clientes", "Pix e cartão pelo Asaas", "Frete pelo Melhor Envio", "Cupons e parceiros", "Assinatura mensal"],
     nota: "Sem mensalidade: 2% por venda paga, mais a tarifa do Asaas" },
-  // TEXTOS DE EXEMPLO: trocar pelas informações reais de cada produto
-  { id: "produto-3", nome: "Nome do produto", categoria: "Categoria", icon: "chart-column", status: "beta", link: "#",
+  // MODELOS (exemplo: true, escondidos no site): copie um deles para cadastrar um produto novo e tire o "exemplo"
+  { id: "produto-3", exemplo: true, nome: "Nome do produto", categoria: "Categoria", icon: "chart-column", status: "beta", link: "#",
     resumo: "Frase curta sobre o que o produto faz e para quem é.",
     recursos: ["Recurso principal", "Outro recurso", "Mais um recurso"] },
-  { id: "produto-4", nome: "Nome do produto", categoria: "Categoria", icon: "smartphone", status: "em-breve",
+  { id: "produto-4", exemplo: true, nome: "Nome do produto", categoria: "Categoria", icon: "smartphone", status: "em-breve",
     resumo: "Frase curta sobre o que o produto faz e para quem é.",
     recursos: ["Recurso principal", "Outro recurso", "Mais um recurso"] },
 ];
@@ -74,9 +75,9 @@ function Preview({ p }: { p: Produto }) {
   );
 }
 
-function Card({ p, destaque }: { p: Produto; destaque?: boolean }) {
+function Card({ p, destaque, invertido }: { p: Produto; destaque?: boolean; invertido?: boolean }) {
   return (
-    <article className={`prod${destaque ? " prod--destaque" : ""}`} id={p.id} aria-labelledby={`${p.id}-t`} style={p.cor ? ({ ["--prod" as string]: p.cor }) as CSSProperties : undefined}>
+    <article className={`prod${destaque ? " prod--destaque" : ""}${invertido ? " prod--invertido" : ""}`} id={p.id} aria-labelledby={`${p.id}-t`} style={p.cor ? ({ ["--prod" as string]: p.cor }) as CSSProperties : undefined}>
       <Preview p={p} />
       <div className="prod__body">
         <div className="prod__meta">
@@ -111,7 +112,7 @@ function Card({ p, destaque }: { p: Produto; destaque?: boolean }) {
 }
 
 export function Produtos() {
-  const [principal, ...outros] = PRODUTOS;
+  const [principal, ...outros] = PRODUTOS.filter((p) => !p.exemplo);
   return (
     <>
       <section className="container page-head prods-head reveal">
@@ -127,9 +128,14 @@ export function Produtos() {
 
       <section className="container prods" aria-label="Produtos">
         <Card p={principal} destaque />
-        <div className="prods__grid" data-reveal="stagger">
-          {outros.map((p) => <Card key={p.id} p={p} />)}
-        </div>
+        {/* um produto só além do principal: também largo, com a imagem do outro lado; dois ou mais: grade de cards */}
+        {outros.length === 1
+          ? <Card p={outros[0]} destaque invertido />
+          : outros.length > 1 && (
+            <div className="prods__grid" data-reveal="stagger">
+              {outros.map((p) => <Card key={p.id} p={p} />)}
+            </div>
+          )}
       </section>
 
       <section className="container" style={{ paddingBlock: "clamp(24px,4vw,40px) clamp(56px,8vw,104px)" }}>

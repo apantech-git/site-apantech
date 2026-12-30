@@ -1638,3 +1638,10 @@ address { font-style: normal; }
 .prod__nota .icon { width: 14px; height: 14px; color: var(--prod-ink); }
 .prod--destaque .prod__screen { display: flex; flex-direction: column; }
 .prod--destaque .prod__shot { flex: 1; min-height: 0; }
+/* destaque invertido: imagem à esquerda, texto à direita (segundo produto largo) */
+@media (min-width: 861px) {
+  .prod--destaque.prod--invertido { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .prod--destaque.prod--invertido .prod__preview { order: 0; padding: 8% 8% 0 0; border-left: 0; border-right: 1px solid var(--border); place-items: end end; }
+  .prod--destaque.prod--invertido .prod__screen { border-radius: 0 14px 0 0; border-left: 0; border-right: 1px solid var(--border); }
+  .prod--destaque.prod--invertido .prod__logo { right: auto; left: 6%; }
+}
